@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes radar-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes loaderCircle {
+  0% {
+    transform: rotate(90deg);
+    box-shadow:
+      0 6px 12px 0 #22c55e inset,
+      0 12px 18px 0 #16a34a inset,
+      0 36px 36px 0 #166534 inset,
+      0 0 3px 1.2px rgba(34, 197, 94, 0.3),
+      0 0 6px 1.8px rgba(22, 163, 74, 0.2);
+  }
+  25% {
+    transform: rotate(180deg);
+    box-shadow:
+      0 6px 12px 0 #38bdf8 inset,
+      0 12px 18px 0 #005dff inset,
+      0 36px 36px 0 #1e40af inset,
+      0 0 3px 1.2px rgba(56, 189, 248, 0.3),
+      0 0 6px 1.8px rgba(0, 93, 255, 0.2);
+  }
+  50% {
+    transform: rotate(270deg);
+    box-shadow:
+      0 6px 12px 0 #60a5fa inset,
+      0 12px 6px 0 #0284c7 inset,
+      0 24px 36px 0 #005dff inset,
+      0 0 3px 1.2px rgba(56, 189, 248, 0.3),
+      0 0 6px 1.8px rgba(0, 93, 255, 0.2);
+  }
+  75% {
+    transform: rotate(360deg);
+    box-shadow:
+      0 6px 12px 0 #4ade80 inset,
+      0 12px 18px 0 #22c55e inset,
+      0 36px 36px 0 #15803d inset,
+      0 0 3px 1.2px rgba(74, 222, 128, 0.3),
+      0 0 6px 1.8px rgba(34, 197, 94, 0.2);
+  }
+  100% {
+    transform: rotate(450deg);
+    box-shadow:
+      0 6px 12px 0 #22c55e inset,
+      0 12px 18px 0 #16a34a inset,
+      0 36px 36px 0 #166534 inset,
+      0 0 3px 1.2px rgba(34, 197, 94, 0.3),
+      0 0 6px 1.8px rgba(22, 163, 74, 0.2);
+  }
+}
+
+@keyframes loaderLetter {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  40% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+}
+
+.animate-loaderCircle {
+  animation: loaderCircle 5s linear infinite;
+}
+
+.animate-loaderLetter {
+  animation: loaderLetter 3s infinite;
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-cardReveal1 { animation: cardReveal 0.5s ease-out 0.6s forwards; }
+.animate-cardReveal2 { animation: cardReveal 0.5s ease-out 1.2s forwards; }
+.animate-cardReveal3 { animation: cardReveal 0.5s ease-out 1.8s forwards; }
+.animate-cardReveal4 { animation: cardReveal 0.5s ease-out 2.4s forwards; }
+
+@keyframes stepPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.animate-stepPulse { animation: stepPulse 2s ease-in-out infinite; }
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-slideUp { animation: slideUp 0.25s ease-out forwards; }
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-navy-900 antialiased;
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+  }
+}

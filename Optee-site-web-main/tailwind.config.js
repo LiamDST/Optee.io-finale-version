@@ -51,6 +51,7 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'marquee': 'marquee 60s linear infinite',
         'marquee-reverse': 'marquee-reverse 60s linear infinite',
+        'marquee-fast': 'marquee 30s linear infinite',
       },
       keyframes: {
         fadeIn: {
